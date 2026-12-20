@@ -30,9 +30,10 @@ function toggle(id){
 }
 function message(id,home){
  const [name,person,time,quote]=clients[id]
- return `<section class="card hero flex spread"><div><div class="label" role="status">${id===0?'● Call in 10 min · 10:00 AM':'Latest message'}</div><h2>${home?name+' review':person}</h2><p>“${quote}”</p><div style="margin-top:10px">${person} · Today at ${time}</div></div>${home?'<a class="primary" href="#brief0">Prepare for call &nbsp; →</a>':''}</section>`
+ return `<section class="card hero flex spread" role="status"><div><div class="label" role="status">${id===0?'● Call in 10 min · 10:00 AM':'Latest message'}</div><h2>${home?name+' review':person}</h2><p>“${quote}”</p><div style="margin-top:10px">${person} · Today at ${time}</div></div>${home?'<a class="primary" href="#brief0">Prepare for call &nbsp; →</a>':''}</section>`
 }
 function render(){
+ window.scrollTo(0,0)
  modal.close()
  query='';filter=0
  const available=areas.slice(0,editor?2:5)
