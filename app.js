@@ -30,7 +30,7 @@ function toggle(id){
 }
 function message(id,home){
  const [name,person,time,quote]=clients[id]
- return `<section class="card hero flex spread"><div><div class="label">${id===0?'● Call in 10 min · 10:00 AM':'Latest message'}</div><h2>${home?name+' review':person}</h2><p>“${quote}”</p><div style="margin-top:10px">${person} · Today at ${time}</div></div>${home?'<a class="primary" href="#brief0">Prepare for call &nbsp; →</a>':''}</section>`
+ return `<section class="card hero flex spread"><div><div class="label" role="status">${id===0?'● Call in 10 min · 10:00 AM':'Latest message'}</div><h2>${home?name+' review':person}</h2><p>“${quote}”</p><div style="margin-top:10px">${person} · Today at ${time}</div></div>${home?'<a class="primary" href="#brief0">Prepare for call &nbsp; →</a>':''}</section>`
 }
 function render(){
  modal.close()
@@ -53,3 +53,13 @@ function render(){
 }
 addEventListener('hashchange',render)
 render()
+function guide(){
+ const palette=['ink','green','line','paper','mint','amber'].map(k=>{
+ const value=getComputedStyle(document.documentElement).getPropertyValue('--'+k)
+ return `<div class="swatch" style="background:${value};color:${['green','ink'].includes(k)?'white':'var(--ink)'}">${k} · ${value}</div>`
+ }).join('')
+ return `<section class="card"><h2>Colours</h2><div class="flex spread notice" style="background:white;padding:0">${palette}</div><p>Mint indicates our team. Amber indicates the client. Each status includes a text label.</p></section>
+ <section class="card"><h2>Type scale · Arial</h2><h1>Page title · 34</h1><h2>Section · 21</h2><h3>Heading · 16</h3><p>Body · 14</p><small>Metadata · 12</small>
+ <h2 class="queue">Spacing · px</h2><div class="flex spread">${[4,8,12,16,20,24,32,40].map(n=>`<div><div style="width:${n}px;height:12px;background:var(--green)"></div>${n}</div>`).join('')}</div></section>
+ <section class="card"><h2>Card, alert & button</h2><div class="notice">Client review in 10 minutes.</div><a class="primary" href="#brief0">Prepare for call →</a><h3 class="queue">Empty state</h3>${empty}</section>`
+}
